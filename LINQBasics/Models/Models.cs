@@ -14,7 +14,7 @@ public class Employee
     public decimal Salary { get; set; }
     public string City { get; set; }
 
-    public List<Order> OrdersList { get; set; } = [];
+    //public List<Order> OrdersList { get; set; } = [];
 }
 
 public class Order

@@ -36,6 +36,10 @@ namespace LINQBasics.Implementations
             //_employee.OrderValue30K();
             //_employee.empJoinOrder();
             //_employee.EmpWithNoOrder();
+            _employee.OrderAmountByEmp();
+            _employee.HigestAvgSalaryByDpt();
+            _employee.EmpWithMaxSpend();
+            _employee.PaginationSkipTake();
 
         }
     }

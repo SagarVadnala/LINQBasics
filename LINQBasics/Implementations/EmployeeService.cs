@@ -1,5 +1,6 @@
 ﻿using LINQBasics.Interface;
 using LINQBasics.Models;
+using System.Security.Cryptography;
 
 namespace LINQBasics.Implementations
 {
@@ -246,14 +247,113 @@ namespace LINQBasics.Implementations
         }
 
 
+        //Get total order amount by employee
+
+        public void OrderAmountByEmp()
+        {
+            var result = employees
+                .Join(
+                orders,
+                e => e.Id,
+                o => o.EmployeeId,
+                (e, o) => new
+                {
+                    empName = e.Name,
+                    Amount = o.Amount
+                })
+                .GroupBy(x => x.empName)
+                .Select(x => new
+                {
+                    employee = x.Key,
+                    Amount = x.Sum(x=> x.Amount)
+                });
+            foreach (var item in result )
+            {
+                Console.WriteLine($" name: {item.employee} ----> TotalAmount : {item.Amount}");
+            }
+        }
+
+        //Find department with highest average salary
+
+        public void HigestAvgSalaryByDpt()
+        {
+            var result = employees.GroupBy(x => x.Department)
+                .Select(x => new
+                {
+                    Department = x.Key,
+                    Average =Math.Round( x.Average(x => x.Salary))
+                }). Max(x => x.Average);
+            Console.WriteLine(result);
+        }
 
 
+        // Find employee who spent maximum amount
 
+
+        public void EmpWithMaxSpend()
+        {
+            var result = employees.Join(
+                orders,
+                e => e.Id,
+                o => o.EmployeeId,
+                (e, o) => new
+                {
+                    empId = e.Id,
+                    empName = e.Name,
+                    amount = o.Amount
+                }).GroupBy(x => new
+                {
+                    x.empId,
+                    x.empName
+                }).Select(x => new
+                {
+                    name = x.Key.empName,
+                    id = x.Key.empId,
+                    TotalAmount = x.Sum(x => x.amount)
+                })
+                //.Max(x => x.TotalAmount); // max will give onlu OP as 70000 not whole rec
+                .OrderByDescending(x => x.TotalAmount)
+                .FirstOrDefault();
+        }
+
+        public void PaginationSkipTake()
+        {
+            int pageNumber = 2;
+            int pageSize = 3;
+
+            var result = employees
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize);
+
+            foreach (var item in result)
+            {
+                Console.WriteLine(item.Name);
+            }
+        }
 
         #endregion
 
         /*
-         * Join Employees with Orders
+         * Beginner
+         * 
+            Get all employees whose salary > 50000
+            Get employee names only
+            Sort employee
+
+            Intermediate
+
+            Find highest salary
+            Find second highest salary
+            Find employee count by department
+            Find average salary by department
+            Find employees whose names start with "J"
+
+            Advanced
+
+            Find duplicate cities
+            Get top 3 highest salaries
+            Find employees who placed orders > 30000
+            Join Employees with Orders
             Find employees without orders
             Get total order amount by employee
             Find department with highest average salary

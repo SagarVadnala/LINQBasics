@@ -22,12 +22,15 @@ namespace LINQBasics.Interface
         void AvgByDepartment();
 
         void NameStartWithJ();
-
+        void OrderAmountByEmp();
         // Advance  
         //void Top3HighestSalaries();
         //void OrderValue30K();
         //void empJoinOrder();
         //void EmpWithNoOrder();
+        void HigestAvgSalaryByDpt();
+        void EmpWithMaxSpend();
+        void PaginationSkipTake();
 
     }
 }

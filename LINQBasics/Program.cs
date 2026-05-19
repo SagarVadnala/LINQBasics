@@ -13,8 +13,8 @@ namespace LINQBasics
             var services = new ServiceCollection();
 
             // Register dependencies
-            services.AddTransient<IEmployeeService, EmployeeService>();
-            services.AddTransient<IStartup, Startup>();
+            services.AddScoped<IEmployeeService, EmployeeService>();
+            services.AddScoped<IStartup, Startup>();
 
             // Build service provider
             var serviceProvider = services.BuildServiceProvider();
